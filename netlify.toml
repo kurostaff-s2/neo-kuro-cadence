@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+# The previous site lived at /contactus.
+[[redirects]]
+  from = "/contactus"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/contactus.html"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
