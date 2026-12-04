@@ -5,11 +5,11 @@ import { useState } from "react";
 const API = (process.env.NEXT_PUBLIC_KC_API_URL || "https://os.kurocadence.com").replace(/\/$/, "");
 
 const ROLES = [
-  { id: "system", label: "A system", line: "I need a system for", placeholder: "the job", company: false },
-  { id: "supplier", label: "Supplier", line: "We supply", placeholder: "what you make", company: true },
-  { id: "distributor", label: "Distributor", line: "We carry", placeholder: "the lines", company: true },
-  { id: "brand_partner", label: "Brand partner", line: "The brand is", placeholder: "the name", company: true },
-  { id: "agency", label: "Agency", line: "We handle", placeholder: "the work", company: true },
+  { id: "system", label: "A system", line: "The system is", placeholder: "named", company: false },
+  { id: "supplier", label: "Supplier", line: "We supply", placeholder: "parts", company: true },
+  { id: "distributor", label: "Distributor", line: "We carry", placeholder: "lines", company: true },
+  { id: "brand_partner", label: "Brand partner", line: "The brand is", placeholder: "ours", company: true },
+  { id: "agency", label: "Agency", line: "We bring", placeholder: "clients", company: true },
 ];
 
 async function post(path, body) {
@@ -39,7 +39,7 @@ export default function BriefForm() {
   const [role, setRole] = useState("system");
   const [sentCode, setSentCode] = useState("");
   const [ref, setRef] = useState("");
-  const [help, setHelp] = useState("A code comes to your email. The brief is filed only after the code checks out.");
+  const [help, setHelp] = useState("A code comes to your email. The note opens once the code is in.");
   const [invalid, setInvalid] = useState({});
   const [busy, setBusy] = useState(false);
   const current = ROLES.find((item) => item.id === role) || ROLES[0];
@@ -60,12 +60,12 @@ export default function BriefForm() {
 
   function problems(values, withCode) {
     const next = {};
-    if (values.brief.length < 2) next.brief = "Put the work on the line.";
+    if (values.brief.length < 2) next.brief = "Name it.";
     if (values.name.length < 2) next.name = "Enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) next.email = "Enter a valid email address.";
     if (!/^(?:\+91|0)?[6-9]\d{9}$/.test(values.phone.replace(/[\s()-]/g, ""))) next.phone = "Enter a valid 10-digit mobile number.";
     if (current.company && values.company.length < 2) next.company = "Enter your company.";
-    if (values.note.length < 2) next.note = "Tell us a little about the work.";
+    if (values.note.length < 2) next.note = "Write the note.";
     if (withCode && !/^\d{6}$/.test(values.code)) next.code = "Enter the 6-digit code.";
     return next;
   }
@@ -129,7 +129,7 @@ export default function BriefForm() {
   if (ref) {
     return (
       <div className="pledge">
-        <p className="brief-done">Filed.<span>Your reference is {ref}. Someone from the desk will call or email you.</span></p>
+        <p className="brief-done">Received.<span>The reference is {ref}. Someone will call or email.</span></p>
       </div>
     );
   }
@@ -156,8 +156,11 @@ export default function BriefForm() {
       </fieldset>
       <p className="pledge__line">
         <label className="visually-hidden" htmlFor="p-brief">{current.line}</label>
-        {current.line}
-        <input className="pledge__name" id="p-brief" name="brief" type="text" required placeholder={current.placeholder} aria-invalid={invalid.brief || undefined} />
+        <span className="pledge__say">{current.line}</span>
+        <span className="pledge__blank">
+          <input className="pledge__name" id="p-brief" name="brief" type="text" required placeholder={current.placeholder} aria-invalid={invalid.brief || undefined} autoComplete="off" />
+          <span className="pledge__stop" aria-hidden="true">.</span>
+        </span>
       </p>
       <div className="pledge__fields">
         <div className="field">
@@ -177,7 +180,7 @@ export default function BriefForm() {
           <input id="p-company" name="company" type="text" autoComplete="organization" required={current.company} aria-invalid={invalid.company || undefined} />
         </div>
         <div className="field field--wide">
-          <label htmlFor="p-note">The work</label>
+          <label htmlFor="p-note">The note</label>
           <textarea id="p-note" name="note" required aria-invalid={invalid.note || undefined} />
         </div>
         {sentCode ? (
@@ -187,7 +190,7 @@ export default function BriefForm() {
           </div>
         ) : null}
         <button className="btn btn--onred" type="submit" disabled={busy}>
-          {busy ? "Sending" : sentCode ? "File the brief" : "Email me a code"}
+          {busy ? "Sending" : sentCode ? "Send" : "Email me a code"}
         </button>
         <p className="pledge__help" role="status">{help}</p>
       </div>

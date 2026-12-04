@@ -8,7 +8,7 @@ export default function NotFound() {
         <p className="lead">That page is not on this site.</p>
         <div className="hero__actions">
           <Link className="btn btn--primary" href="/">Back to the top</Link>
-          <Link className="btn btn--secondary" href="/contact">Open a brief</Link>
+          <Link className="btn btn--secondary" href="/contact">Make contact</Link>
         </div>
       </div>
     </section>

@@ -1,8 +1,9 @@
 import BriefForm from "../../components/brief-form";
+import { Lockup } from "../../components/mark";
 
 export const metadata = {
-  title: "Open a brief",
-  description: "One brief for a system, a supplier, a distributor, a brand partner, or a marketing agency. Hyderabad. Mon–Fri 8:30–18:00 and Sat 9:30–15:00 IST.",
+  title: "Make contact",
+  description: "Hardware, system integration, and the technology around them. Hyderabad. Mon–Fri 8:30–18:00 and Sat 9:30–15:00 IST.",
   alternates: { canonical: "/contact" },
 };
 
@@ -11,18 +12,19 @@ export default function ContactPage() {
     <>
       <section className="ledge" aria-labelledby="contact-head">
         <div className="container">
-          <h1 className="display" id="contact-head"><span>Open a</span><span className="hot">brief.</span></h1>
+          <Lockup />
+          <h1 className="display" id="contact-head"><span>Make</span><span className="hot">contact.</span></h1>
           <p className="lead">Hardware, system integration, and the technology around them. Suppliers, distributors, brand partners, and agencies use the same form. Mon–Fri 8:30–18:00 IST. Saturday 9:30–15:00.</p>
           <div className="desk">
-            <p><span>Phone</span><a href="tel:+919652991916">+91 965 299 1916</a></p>
-            <p><span>WhatsApp</span><a href="https://api.whatsapp.com/send?phone=919652991916&text=Hello!%20I%20have%20a%20query%20on%20Kuro%20Cadence">Same number</a></p>
+            <p><span>Phone</span><a href="tel:+919346892312">+91 93468 92312</a></p>
+            <p><span>WhatsApp</span><a href="https://api.whatsapp.com/send?phone=919346892312&text=Hello!%20I%20have%20a%20query%20on%20Kuro%20Cadence">Same number</a></p>
             <p><span>LinkedIn</span><a href="https://www.linkedin.com/company/kuro-cadence">Kuro Cadence</a></p>
           </div>
         </div>
       </section>
       <section aria-labelledby="form-head">
         <div className="container">
-          <h2 className="visually-hidden" id="form-head">The brief</h2>
+          <h2 className="visually-hidden" id="form-head">The note</h2>
           <BriefForm />
           <div className="routes">
             <h2>Other desks.</h2>
@@ -49,14 +51,14 @@ export default function ContactPage() {
               </li>
               <li className="record__row">
                 <span className="record__no">05</span>
-                <h3>Work</h3>
+                <h3>Careers</h3>
                 <p className="record__line"><a href="mailto:careers@kurocadence.com">careers@kurocadence.com</a></p>
               </li>
             </ol>
           </div>
           <div className="visit">
-            <h2>The shop floor.</h2>
-            <p>Kuro Gaming, 4th floor, Ayyappa Society Main Road, Madhapur, Hyderabad 500081. Walk in for the hardware. Write first if the system is a strange one.</p>
+            <h2>Walk in.</h2>
+            <p>4th floor, Ayyappa Society Main Road, Madhapur, Hyderabad 500081. Come for the hardware. Write first if the system is a strange one.</p>
           </div>
         </div>
       </section>

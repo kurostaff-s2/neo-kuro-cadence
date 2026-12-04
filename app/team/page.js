@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Lockup } from "../../components/mark";
 
 export const metadata = {
   title: "Team",
@@ -11,6 +12,7 @@ export default function TeamPage() {
     <>
       <section className="ledge" aria-labelledby="team-head">
         <div className="container">
+          <Lockup />
           <h1 className="display" id="team-head"><span>A short</span><span className="hot">bench.</span></h1>
           <p className="lead">A small group that wanted the work to be inventive and still simple. Portraits can wait. The systems are the crowd.</p>
         </div>
@@ -27,7 +29,7 @@ export default function TeamPage() {
             <li className="record__row">
               <span className="record__no">2</span>
               <h3>CTO</h3>
-              <p className="record__line">The code is fast, and so is the study. The sarcastic retort is faster, and usually earned.</p>
+              <p className="record__line">The technology stays current. The retort still lands.</p>
             </li>
             <li className="record__row">
               <span className="record__no">3</span>
@@ -36,7 +38,7 @@ export default function TeamPage() {
             </li>
           </ol>
           <div className="hero__actions actions">
-            <Link className="btn btn--primary" href="/contact">Open a brief</Link>
+            <Link className="btn btn--primary" href="/contact">Make contact</Link>
             <Link className="btn btn--secondary" href="/careers">Careers</Link>
           </div>
         </div>

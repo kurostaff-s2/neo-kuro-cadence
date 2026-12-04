@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Lockup, Mark } from "./mark";
 
 const LINKS = [
-  { href: "/#record", label: "The record", match: null },
+  { href: "/#technology", label: "Technology", match: null },
   { href: "/about", label: "About", match: "/about" },
   { href: "/team", label: "Team", match: "/team" },
   { href: "/careers", label: "Careers", match: "/careers" },
@@ -20,7 +21,7 @@ function NavLinks({ path, onNavigate }) {
         </Link>
       ))}
       <Link className="btn btn--primary btn--sm" href="/contact" aria-current={path === "/contact" ? "page" : undefined} onClick={onNavigate}>
-        Open a brief
+        Make contact
       </Link>
     </>
   );
@@ -33,7 +34,10 @@ export function Header() {
   return (
     <header className="slab">
       <div className="container slab__in">
-        <Link className="wordmark" href="/" onClick={close}>Kuro Cadence</Link>
+        <Link className="brand" href="/" onClick={close}>
+          <Mark />
+          <span className="brand__house">Cadence</span>
+        </Link>
         <button className="nav-toggle" type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((v) => !v)}>
           {open ? "Close" : "Menu"}
         </button>
@@ -50,17 +54,21 @@ export function Footer() {
   return (
     <footer className="mast">
       <div className="container">
+        <Lockup />
         <p className="display mast__name" aria-hidden="true"><span>Kuro Cadence</span></p>
         <div className="mast__row">
           <nav aria-label="Footer">
-            <Link href="/#record">The record</Link>
+            <Link href="/#technology">Technology</Link>
             <Link href="/about" aria-current={path === "/about" ? "page" : undefined}>About</Link>
             <Link href="/team" aria-current={path === "/team" ? "page" : undefined}>Team</Link>
             <Link href="/careers" aria-current={path === "/careers" ? "page" : undefined}>Careers</Link>
-            <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Open a brief</Link>
+            <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Make contact</Link>
           </nav>
           <p className="mast__desk">Hyderabad · Mon–Fri 8:30–18:00 · Sat 9:30–15:00 · <a href="mailto:info@kurocadence.com">info@kurocadence.com</a></p>
         </div>
+        <p className="mast__credits">
+          Photographs: <a href="https://commons.wikimedia.org/wiki/File:CanoScan_5600F_main_PCB_top_view.jpg">Mister rf</a> (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Stripline_PCB_Filter.JPG">Binarysequence</a> (CC BY-SA 3.0). Via Wikimedia Commons.
+        </p>
       </div>
     </footer>
   );
