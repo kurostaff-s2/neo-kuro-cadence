@@ -54,21 +54,34 @@ export function Footer() {
   return (
     <footer className="mast">
       <div className="container">
-        <Lockup />
-        <p className="display mast__name" aria-hidden="true"><span>Kuro Cadence</span></p>
+        <div className="mast__head">
+          <div className="mast__brand">
+            <Lockup />
+            <p className="mast__summary">Kuro Cadence — hardware, system integration, and direct lifecycle support.</p>
+          </div>
+          <div className="mast__desk">
+            <p>4th floor, Ayyappa Society Main Road, Madhapur, Hyderabad 500081</p>
+            <p>Mon–Fri 8:30–18:00 · Sat 9:30–15:00 IST</p>
+            <p className="mast__direct">
+              <a className="num" href="tel:+919346892312">+91 93468 92312</a>
+              <span aria-hidden="true"> · </span>
+              <a href="mailto:info@kurocadence.com">info@kurocadence.com</a>
+            </p>
+          </div>
+        </div>
         <div className="mast__row">
           <nav aria-label="Footer">
             <Link href="/#technology">Technology</Link>
+            <Link href="/#environments">Where it lives</Link>
             <Link href="/about" aria-current={path === "/about" ? "page" : undefined}>About</Link>
             <Link href="/team" aria-current={path === "/team" ? "page" : undefined}>Team</Link>
             <Link href="/careers" aria-current={path === "/careers" ? "page" : undefined}>Careers</Link>
             <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Make contact</Link>
           </nav>
-          <p className="mast__desk">Hyderabad · Mon–Fri 8:30–18:00 · Sat 9:30–15:00 · <a href="mailto:info@kurocadence.com">info@kurocadence.com</a></p>
+          <p className="mast__credits">
+            Photographs: <a href="https://commons.wikimedia.org/wiki/File:CanoScan_5600F_main_PCB_top_view.jpg">Mister rf</a> (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Stripline_PCB_Filter.JPG">Binarysequence</a> (CC BY-SA 3.0). Via Wikimedia Commons.
+          </p>
         </div>
-        <p className="mast__credits">
-          Photographs: <a href="https://commons.wikimedia.org/wiki/File:CanoScan_5600F_main_PCB_top_view.jpg">Mister rf</a> (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Stripline_PCB_Filter.JPG">Binarysequence</a> (CC BY-SA 3.0). Via Wikimedia Commons.
-        </p>
       </div>
     </footer>
   );

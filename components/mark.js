@@ -4,11 +4,15 @@ export function Mark({ className = "mark" }) {
   );
 }
 
+export function Tagline({ className = "tagline" }) {
+  return <p className={className}>Break The Meta</p>;
+}
+
 export function Lockup() {
   return (
     <div className="lockup">
       <Mark />
-      <p className="tagline">Break The Meta</p>
+      <Tagline />
     </div>
   );
 }

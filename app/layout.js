@@ -10,7 +10,7 @@ const geo = Geologica({ weight: "400", subsets: ["latin"], variable: "--font-geo
 export const metadata = {
   metadataBase: new URL("https://kurocadence.com"),
   title: { default: "Kuro Cadence — Break The Meta", template: "%s — Kuro Cadence" },
-  description: "Kuro. Break The Meta. Hardware, system integration, and technology. Hyderabad.",
+  description: "Kuro Cadence specifies, integrates, and supports custom hardware and physical compute systems in Hyderabad. Break The Meta.",
   icons: { icon: "/favicon.svg" },
 };
 
