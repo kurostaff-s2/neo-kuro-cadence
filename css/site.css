@@ -449,9 +449,6 @@ main > section { padding-block: clamp(72px, 10vw, 128px); }
 .mast nav { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); }
 .mast nav a { font-size: var(--text-sm); font-weight: 500; text-decoration: none; }
 .mast nav a:hover, .mast nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-accent-text); }
-.mast__credits { margin: 0; max-width: 68ch; font-size: var(--text-xs); line-height: 1.6; color: var(--color-muted); }
-.mast__credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 0.2em; }
-.mast__credits a:hover { color: var(--color-ink); }
 
 .missing { min-height: calc(100dvh - 240px); display: grid; align-items: end; }
 .missing h1 { font-size: min(16cqi, 9rem); }

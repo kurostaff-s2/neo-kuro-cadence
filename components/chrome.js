@@ -78,9 +78,6 @@ export function Footer() {
             <Link href="/careers" aria-current={path === "/careers" ? "page" : undefined}>Careers</Link>
             <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Make contact</Link>
           </nav>
-          <p className="mast__credits">
-            Photographs: <a href="https://commons.wikimedia.org/wiki/File:CanoScan_5600F_main_PCB_top_view.jpg">Mister rf</a> (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Stripline_PCB_Filter.JPG">Binarysequence</a> (CC BY-SA 3.0). Via Wikimedia Commons.
-          </p>
         </div>
       </div>
     </footer>
